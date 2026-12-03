@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FastFood App - Document de Conception</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.1/mermaid.min.js"></script>
+<style>
+  :root {
+    --primary: #E84C3D;
+    --primary-light: #FADBD8;
+    --primary-dark: #C0392B;
+    --bg: #FAFAFA;
+    --card: #FFFFFF;
+    --text: #2C3E50;
+    --text-light: #7F8C8D;
+    --border: #ECF0F1;
+    --accent: #27AE60;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 48px 24px;
+    text-align: center;
+  }
+  .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .header p { font-size: 15px; opacity: 0.9; }
+  .container { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 32px;
+    margin-bottom: 32px;
+  }
+  .toc h2 { font-size: 18px; color: var(--primary); margin-bottom: 12px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin-bottom: 6px; }
+  .toc a { color: var(--primary); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-size: 22px;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+  h3 { font-size: 17px; color: var(--text); margin: 20px 0 10px; }
+  h4 { font-size: 15px; color: var(--text-light); margin: 14px 0 8px; }
+  p { margin-bottom: 12px; font-size: 15px; }
+  ul, ol { padding-left: 24px; margin-bottom: 12px; }
+  li { margin-bottom: 4px; font-size: 15px; }
+  .mermaid { margin: 20px 0; overflow-x: auto; }
+  .mermaid svg { max-width: 100%; height: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th {
+    background: var(--primary);
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:nth-child(even) { background: #F9F9F9; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-pk { background: #E74C3C; color: white; }
+  .badge-fk { background: #3498DB; color: white; }
+  .badge-nn { background: #F39C12; color: white; }
+  .badge-uq { background: #9B59B6; color: white; }
+  code {
+    background: #F4F4F4;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: 'Fira Code', 'Consolas', monospace;
+  }
+  pre {
+    background: #2C3E50;
+    color: #ECF0F1;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 16px 0;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+  .note {
+    background: #FFF3CD;
+    border-left: 4px solid #F39C12;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .info {
+    background: #D6EAF8;
+    border-left: 4px solid #3498DB;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .success {
+    background: #D5F5E3;
+    border-left: 4px solid #27AE60;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .phase-badge {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .diagram-title {
+    text-align: center;
+    font-weight: 600;
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .columns { grid-template-columns: 1fr; } }
+  .footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-light);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>FastFood App - Document de Conception</h1>
+  <p>Application Mobile de Gestion et de Commande pour un Fast Food</p>
+  <p style="margin-top:8px;font-size:13px;opacity:0.7">Projet Universitaire - Phase 1 & 2 : Analyse et Conception</p>
+</div>
+
+<div class="container">
+
+<nav class="toc">
+  <h2>Table des matieres</h2>
+  <ol>
+    <li><a href="#analyse">Analyse des besoins</a></li>
+    <li><a href="#acteurs">Identification des acteurs</a></li>
+    <li><a href="#uc">Diagramme de cas d'utilisation (UML)</a></li>
+    <li><a href="#classes">Diagramme de classes (UML)</a></li>
+    <li><a href="#seq">Diagrammes de sequence (UML)</a></li>
+    <li><a href="#mcd">Modele Conceptuel de Donnees (MCD)</a></li>
+    <li><a href="#mld">Modele Logique de Donnees (MLD)</a></li>
+    <li><a href="#mpd">Modele Physique de Donnees (MPD / SQL)</a></li>
+    <li><a href="#archi">Architecture technique</a></li>
+    <li><a href="#regles">Regles metier</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ -->
+<section id="analyse">
+  <span class="phase-badge">Phase 1</span>
+  <h2>1. Analyse des besoins</h2>
+
+  <h3>1.1 Contexte</h3>
+  <p>L'application <strong>FastFood App</strong> est une application mobile Android destinee a digitaliser le processus de commande d'un restaurant de type Fast Food. Elle permet aux clients de consulter le menu, passer des commandes et choisir leur mode de reception (livraison ou retrait). Le vendeur dispose d'un espace d'administration pour gerer les produits, les commandes, les ventes et les stocks.</p>
+
+  <h3>1.2 Besoins fonctionnels</h3>
+  <div class="columns">
+    <div>
+      <h4>Espace Client</h4>
+      <ul>
+        <li>Inscription et authentification</li>
+        <li>Consultation du catalogue par categorie</li>
+        <li>Gestion du panier (ajout, modification, suppression)</li>
+        <li>Passage et validation de commande</li>
+        <li>Choix du mode de reception</li>
+        <li>Suivi et historique des commandes</li>
+        <li>Annulation de commande</li>
+        <li>Gestion du profil</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Espace Vendeur</h4>
+      <ul>
+        <li>Gestion des produits (CRUD)</li>
+        <li>Gestion des categories</li>
+        <li>Gestion des commandes et statuts</li>
+        <li>Consultation et gestion des clients</li>
+        <li>Suivi des ventes et statistiques</li>
+        <li>Gestion des stocks et alertes</li>
+        <li>Tableau de bord administratif</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>1.3 Besoins non fonctionnels</h3>
+  <ul>
+    <li><strong>Securite :</strong> Authentification Firebase, separation des roles, HTTPS, validation cote serveur</li>
+    <li><strong>Performance :</strong> Temps de reponse rapide, chargement optimise des images</li>
+    <li><strong>Ergonomie :</strong> Interface intuitive, design moderne inspire des references fournies</li>
+    <li><strong>Fiabilite :</strong> Integrite des donnees, gestion des erreurs, coherence des stocks</li>
+    <li><strong>Compatibilite :</strong> Support des differentes tailles d'ecran Android</li>
+  </ul>
+
+  <h3>1.4 Categories de produits</h3>
+  <table>
+    <tr><th>ID</th><th>Categorie</th><th>Description</th></tr>
+    <tr><td>1</td><td>Hamburgers</td><td>Burgers classiques, cheese, doubles</td></tr>
+    <tr><td>2</td><td>Pizzas</td><td>Pizzas diverses tailles et garnitures</td></tr>
+    <tr><td>3</td><td>Sandwichs</td><td>Sandwichs chauds et froids</td></tr>
+    <tr><td>4</td><td>Tacos</td><td>Tacos et wraps varies</td></tr>
+    <tr><td>5</td><td>Boissons</td><td>Sodas, jus, eau, boissons chaudes</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<section id="acteurs">
+  <span class="phase-badge">Phase 1</span>
+  <h2>2. Identification des acteurs</h2>
+
+  <table>
+    <tr><th>Acteur</th><th>Type</th><th>Description</th></tr>
+    <tr><td><strong>Client</strong></td><td>Principal</td><td>Utilisateur qui consulte les produits, passe des commandes et suit leur statut</td></tr>
+    <tr><td><strong>Vendeur</strong></td><td>Principal</td><td>Administrateur unique qui gere les produits, commandes, ventes et stocks</td></tr>
+    <tr><td><strong>Firebase Auth</strong></td><td>Secondaire</td><td>Service d'authentification et de gestion des sessions</td></tr>
+    <tr><td><strong>Firebase Storage</strong></td><td>Secondaire</td><td>Service de stockage des images des produits</td></tr>
+    <tr><td><strong>API Backend</strong></td><td>Secondaire</td><td>Serveur Spring Boot intermediaire avec MySQL</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<section id="uc">
+  <span class="phase-badge">Phase 2</span>
+  <h2>3. Diagramme de cas d'utilisation (UML)</h2>
+
+  <p>Ce diagramme represente les interactions entre les acteurs et les fonctionnalites du systeme. Les cas d'utilisation sont regroupes par espace (Client / Vendeur).</p>
+
+  <div class="diagram-title">Diagramme de cas d'utilisation - Espace Client</div>
+  <div class="mermaid">
+graph LR
+  Client((Client))
+
+  subgraph Authentification
+    UC1[S'inscrire]
+    UC2[Se connecter]
+    UC3[Se deconnecter]
+  end
+
+  subgraph Catalogue
+    UC4[Consulter les categories]
+    UC5[Consulter les produits]
+    UC6[Voir le detail d'un produit]
+    UC7[Rechercher un produit]
+  end
+
+  subgraph Panier
+    UC8[Ajouter au panier]
+    UC9[Modifier la quantite]
+    UC10[Supprimer du panier]
+    UC11[Consulter le panier]
+  end
+
+  subgraph Commande
+    UC12[Valider la commande]
+    UC13[Choisir le mode de reception]
+    UC14[Renseigner l'adresse de livraison]
+    UC15[Consulter l'historique]
+    UC16[Suivre le statut]
+    UC17[Annuler une commande]
+  end
+
+  subgraph Profil
+    UC18[Modifier ses informations]
+  end
+
+  Client --- UC1
+  Client --- UC2
+  Client --- UC3
+  Client --- UC4
+  Client --- UC5
+  Client --- UC6
+  Client --- UC7
+  Client --- UC8
+  Client --- UC9
+  Client --- UC10
+  Client --- UC11
+  Client --- UC12
+  Client --- UC13
+  Client --- UC14
+  Client --- UC15
+  Client --- UC16
+  Client --- UC17
+  Client --- UC18
+
+  UC13 -.->|include| UC14
+  </div>
+
+  <div class="diagram-title">Diagramme de cas d'utilisation - Espace Vendeur</div>
+  <div class="mermaid">
+graph LR
+  Vendeur((Vendeur))
+
+  subgraph Gestion_Produits[Gestion des Produits]
+    VA1[Ajouter un produit]
+    VA2[Modifier un produit]
+    VA3[Supprimer un produit]
+    VA4[Gerer les categories]
+  end
+
+  subgraph Gestion_Commandes[Gestion des Commandes]
+    VB1[Consulter les commandes]
+    VB2[Voir le detail d'une commande]
+    VB3[Modifier le statut]
+    VB4[Annuler une commande]
+  end
+
+  subgraph Gestion_Clients[Gestion des Clients]
+    VC1[Consulter la liste des clients]
+    VC2[Voir les infos d'un client]
+    VC3[Voir l'historique d'un client]
+  end
+
+  subgraph Gestion_Ventes[Gestion des Ventes]
+    VD1[Consulter les ventes]
+    VD2[Consulter par periode]
+    VD3[Voir les statistiques]
+  end
+
+  subgraph Gestion_Stocks[Gestion des Stocks]
+    VE1[Consulter les stocks]
+    VE2[Mettre a jour les stocks]
+    VE3[Alertes stock faible]
+  end
+
+  Vendeur --- VA1
+  Vendeur --- VA2
+  Vendeur --- VA3
+  Vendeur --- VA4
+  Vendeur --- VB1
+  Vendeur --- VB2
+  Vendeur --- VB3
+  Vendeur --- VB4
+  Vendeur --- VC1
+  Vendeur --- VC2
+  Vendeur --- VC3
+  Vendeur --- VD1
+  Vendeur --- VD2
+  Vendeur --- VD3
+  Vendeur --- VE1
+  Vendeur --- VE2
+  Vendeur --- VE3
+
+  VB3 -.->|extend| VE2
+  </div>
+
+  <div class="info">
+    <strong>Explication :</strong> Le diagramme de cas d'utilisation identifie toutes les fonctionnalites accessibles a chaque acteur. La relation <code>&laquo;include&raquo;</code> entre "Choisir le mode de reception" et "Renseigner l'adresse" signifie que le choix de la livraison inclut obligatoirement la saisie de l'adresse. La relation <code>&laquo;extend&raquo;</code> entre "Modifier le statut" et "Mettre a jour les stocks" signifie que la mise a jour des stocks peut etre declenchee lors du changement de statut d'une commande.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="classes">
+  <span class="phase-badge">Phase 2</span>
+  <h2>4. Diagramme de classes (UML)</h2>
+
+  <p>Le diagramme de classes represente la structure statique du systeme : les entites metier, leurs attributs, leurs methodes et les relations entre elles.</p>
+
+  <div class="diagram-title">Diagramme de classes</div>
+  <div class="mermaid">
+classDiagram
+    class Client {
+        -Long idClient
+        -String nom
+        -String prenom
+        -String email
+        -String telephone
+        -String firebaseUid
+        -String adresse
+        -Date dateInscription
+        +getCommandes() List~Achat~
+        +modifierProfil()
+    }
+
+    class Categorie {
+        -Long idCategorie
+        -String nomCategorie
+        -String description
+        -String imageUrl
+        +getProduits() List~Produit~
+    }
+
+    class Produit {
+        -Long idProduit
+        -String nomProduit
+        -String description
+        -Double prix
+        -String imageUrl
+        -Integer quantiteStock
+        -Long idCategorie
+        -Boolean disponibilite
+        +estDisponible() Boolean
+        +diminuerStock(qte)
+        +augmenterStock(qte)
+    }
+
+    class Achat {
+        -Long idAchat
+        -Long idClient
+        -Date dateAchat
+        -Double montantTotal
+        -String modeReception
+        -String adresseLivraison
+        -String statut
+        -String modePaiement
+        +calculerTotal() Double
+        +changerStatut(statut)
+        +estAnnulable() Boolean
+    }
+
+    class DetailAchat {
+        -Long idDetail
+        -Long idAchat
+        -Long idProduit
+        -Integer quantite
+        -Double prixUnitaire
+        -Double sousTotal
+        +calculerSousTotal() Double
+    }
+
+    class Vente {
+        -Long idVente
+        -Long idAchat
+        -Date dateVente
+        -Double montantTotal
+        -String statutPaiement
+    }
+
+    Client "1" --> "*" Achat : passe
+    Achat "1" --> "1..*" DetailAchat : contient
+    Produit "1" --> "*" DetailAchat : concerne
+    Categorie "1" --> "*" Produit : regroupe
+    Achat "1" --> "0..1" Vente : genere
+  </div>
+
+  <div class="info">
+    <strong>Lecture des relations :</strong>
+    <ul>
+      <li><strong>Client 1 → * Achat :</strong> Un client peut passer plusieurs commandes (achats). Chaque achat appartient a un seul client.</li>
+      <li><strong>Achat 1 → 1..* DetailAchat :</strong> Une commande contient au moins un detail (ligne de commande).</li>
+      <li><strong>Produit 1 → * DetailAchat :</strong> Un produit peut apparaitre dans plusieurs lignes de commande.</li>
+      <li><strong>Categorie 1 → * Produit :</strong> Une categorie regroupe plusieurs produits.</li>
+      <li><strong>Achat 1 → 0..1 Vente :</strong> Une commande peut generer au plus une vente (quand elle est finalisee).</li>
+    </ul>
+  </div>
+
+  <h3>Description des attributs cles</h3>
+  <table>
+    <tr><th>Classe</th><th>Attribut</th><th>Type</th><th>Description</th></tr>
+    <tr><td>Client</td><td>firebaseUid</td><td>String</td><td>Identifiant unique Firebase pour l'authentification</td></tr>
+    <tr><td>Achat</td><td>modeReception</td><td>String</td><td>LIVRAISON ou RETRAIT</td></tr>
+    <tr><td>Achat</td><td>statut</td><td>String</td><td>EN_PREPARATION, PRETE, LIVREE, ANNULEE</td></tr>
+    <tr><td>Achat</td><td>modePaiement</td><td>String</td><td>PAIEMENT_A_RECEPTION</td></tr>
+    <tr><td>DetailAchat</td><td>prixUnitaire</td><td>Double</td><td>Prix fige au moment de la commande</td></tr>
+    <tr><td>Vente</td><td>statutPaiement</td><td>String</td><td>EN_ATTENTE, PAYE</td></tr>
+    <tr><td>Produit</td><td>disponibilite</td><td>Boolean</td><td>Indique si le produit est visible au catalogue</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<section id="seq">
+  <span class="phase-badge">Phase 2</span>
+  <h2>5. Diagrammes de sequence (UML)</h2>
+
+  <h3>5.1 Inscription et Connexion</h3>
+  <div class="diagram-title">Diagramme de sequence - Inscription d'un client</div>
+  <div class="mermaid">
+sequenceDiagram
+    actor C as Client
+    participant App as Application Android
+    participant FA as Firebase Auth
+    participant API as API Spring Boot
+    participant DB as MySQL
+
+    C->>App: Saisir nom, prenom, email, mot de passe, telephone
+    App->>FA: createUserWithEmailAndPassword(email, mdp)
+    FA-->>App: Succes + UID Firebase
+    App->>API: POST /api/clients (nom, prenom, email, tel, firebaseUid)
+    API->>DB: INSERT INTO client (...)
+    DB-->>API: Confirmation
+    API-->>App: 201 Created + Client JSON
+    App-->>C: Compte cree avec succes
+  </div>
+
+  <div class="diagram-title">Diagramme de sequence - Connexion d'un client</div>
+  <div class="mermaid">
+sequenceDiagram
+    actor C as Client
+    participant App as Application Android
+    participant FA as Firebase Auth
+    participant API as API Spring Boot
+    participant DB as MySQL
+
+    C->>App: Saisir email et mot de passe
+    App->>FA: signInWithEmailAndPassword(email, mdp)
+    FA-->>App: Succes + Token ID
+    App->>API: GET /api/clients/firebase/{uid}
+    API->>DB: SELECT * FROM client WHERE firebase_uid = ?
+    DB-->>API: Donnees client
+    API-->>App: 200 OK + Client JSON
+    App-->>C: Redirection vers l'accueil
+  </div>
+
+  <h3>5.2 Consultation des produits</h3>
+  <div class="diagram-title">Diagramme de sequence - Consultation du catalogue</div>
+  <div class="mermaid">
+sequenceDiagram
+    actor C as Client
+    participant App as Application Android
+    participant API as API Spring Boot
+    participant DB as MySQL
+
+    C->>App: Ouvrir la page d'accueil
+    App->>API: GET /api/categories
+    API->>DB: SELECT * FROM categorie
+    DB-->>API: Liste des categories
+    API-->>App: 200 OK + Categories JSON
+    App-->>C: Afficher les categories
+
+    C->>App: Selectionner une categorie
+    App->>API: GET /api/produits/categorie/{id}
+    API->>DB: SELECT * FROM produit WHERE id_categorie = ? AND disponibilite = true
+    DB-->>API: Liste des produits
+    API-->>App: 200 OK + Produits JSON
+    App-->>C: Afficher les produits de la categorie
+  </div>
+
+  <h3>5.3 Passage d'une commande</h3>
+  <div class="diagram-title">Diagramme de sequence - Passage d'une commande complete</div>
+  <div class="mermaid">
+sequenceDiagram
+    actor C as Client
+    participant App as Application Android
+    participant API as API Spring Boot
+    participant DB as MySQL
+
+    C->>App: Consulter le panier et valider
+    C->>App: Choisir mode de reception
+    alt Livraison
+        C->>App: Saisir adresse de livraison
+    end
+    C->>App: Confirmer la commande
+
+    App->>API: POST /api/achats (idClient, details[], modeReception, adresse)
+    API->>DB: Verifier disponibilite et stock des produits
+    DB-->>API: Stocks OK
+
+    API->>DB: INSERT INTO achat (...) + statut = EN_PREPARATION
+    DB-->>API: id_achat genere
+
+    loop Pour chaque produit du panier
+        API->>DB: INSERT INTO detail_achat (id_achat, id_produit, qte, prix_unitaire)
+        API->>DB: UPDATE produit SET quantite_stock = quantite_stock - qte
+    end
+
+    API->>DB: UPDATE achat SET montant_total = somme des sous-totaux
+    DB-->>API: Confirmation
+    API-->>App: 201 Created + Achat JSON
+    App-->>C: Commande confirmee - Numero de commande
+  </div>
+
+  <h3>5.4 Traitement d'une commande par le vendeur</h3>
+  <div class="diagram-title">Diagramme de sequence - Traitement de commande</div>
+  <div class="mermaid">
+sequenceDiagram
+    actor V as Vendeur
+    participant App as Application Android
+    participant API as API Spring Boot
+    participant DB as MySQL
+
+    V->>App: Consulter les commandes en cours
+    App->>API: GET /api/achats?statut=EN_PREPARATION
+    API->>DB: SELECT * FROM achat WHERE statut = 'EN_PREPARATION'
+    DB-->>API: Liste des commandes
+    API-->>App: 200 OK + Achats JSON
+    App-->>V: Afficher les commandes
+
+    V->>App: Ouvrir une commande
+    App->>API: GET /api/achats/{id}/details
+    API->>DB: SELECT da.*, p.nom_produit FROM detail_achat da JOIN produit p ...
+    DB-->>API: Details de la commande
+    API-->>App: 200 OK + Details JSON
+    App-->>V: Afficher les details
+
+    V->>App: Marquer comme PRETE
+    App->>API: PUT /api/achats/{id}/statut (statut=PRETE)
+    API->>DB: UPDATE achat SET statut = 'PRETE' WHERE id_achat = ?
+    DB-->>API: Confirmation
+    API-->>App: 200 OK
+    App-->>V: Statut mis a jour
+  </div>
+
+  <h3>5.5 Enregistrement d'une vente</h3>
+  <div class="diagram-title">Diagramme de sequence - Finalisation et vente</div>
+  <div class="mermaid">
+sequenceDiagram
+    actor V as Vendeur
+    participant App as Application Android
+    participant API as API Spring Boot
+    participant DB as MySQL
+
+    V->>App: Marquer commande comme LIVREE
+    App->>API: PUT /api/achats/{id}/statut (statut=LIVREE)
+
+    API->>DB: UPDATE achat SET statut = 'LIVREE'
+    DB-->>API: OK
+
+    API->>DB: INSERT INTO vente (id_achat, date_vente, montant_total, statut_paiement)
+    Note right of DB: statut_paiement = EN_ATTENTE
+    DB-->>API: id_vente genere
+
+    API-->>App: 200 OK + Vente creee
+    App-->>V: Commande finalisee - Vente enregistree
+
+    Note over V,DB: Le vendeur peut ensuite marquer la vente comme payee
+    V->>App: Confirmer le paiement
+    App->>API: PUT /api/ventes/{id} (statutPaiement=PAYE)
+    API->>DB: UPDATE vente SET statut_paiement = 'PAYE'
+    DB-->>API: OK
+    API-->>App: 200 OK
+    App-->>V: Paiement confirme
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="mcd">
+  <span class="phase-badge">Phase 2</span>
+  <h2>6. Modele Conceptuel de Donnees (MCD - Merise)</h2>
+
+  <p>Le MCD represente les entites metier et les associations entre elles, independamment de toute implementation technique. Il utilise le formalisme Merise avec les cardinalites.</p>
+
+  <div class="diagram-title">MCD - Modele Conceptuel de Donnees</div>
+  <div class="mermaid">
+erDiagram
+    CLIENT {
+        string nom
+        string prenom
+        string email
+        string telephone
+        string firebase_uid
+        string adresse
+        date date_inscription
+    }
+
+    CATEGORIE {
+        string nom_categorie
+        string description
+        string image_url
+    }
+
+    PRODUIT {
+        string nom_produit
+        string description
+        decimal prix
+        string image_url
+        int quantite_stock
+        boolean disponibilite
+    }
+
+    ACHAT {
+        date date_achat
+        decimal montant_total
+        string mode_reception
+        string adresse_livraison
+        string statut
+        string mode_paiement
+    }
+
+    DETAIL_ACHAT {
+        int quantite
+        decimal prix_unitaire
+        decimal sous_total
+    }
+
+    VENTE {
+        date date_vente
+        decimal montant_total
+        string statut_paiement
+    }
+
+    CLIENT ||--o{ ACHAT : "passe (1,n)"
+    CATEGORIE ||--o{ PRODUIT : "contient (1,n)"
+    ACHAT ||--|{ DETAIL_ACHAT : "compose de (1,n)"
+    PRODUIT ||--o{ DETAIL_ACHAT : "concerne (0,n)"
+    ACHAT ||--o| VENTE : "genere (0,1)"
+  </div>
+
+  <h3>Lecture des cardinalites</h3>
+  <table>
+    <tr><th>Association</th><th>Cardinalite cote A</th><th>Cardinalite cote B</th><th>Signification</th></tr>
+    <tr><td>CLIENT - ACHAT</td><td>1,1</td><td>0,n</td><td>Un client peut passer 0 ou plusieurs achats. Chaque achat appartient a un seul client.</td></tr>
+    <tr><td>CATEGORIE - PRODUIT</td><td>1,1</td><td>1,n</td><td>Une categorie contient au moins un produit. Chaque produit appartient a une seule categorie.</td></tr>
+    <tr><td>ACHAT - DETAIL_ACHAT</td><td>1,1</td><td>1,n</td><td>Un achat contient au moins un detail. Chaque detail appartient a un seul achat.</td></tr>
+    <tr><td>PRODUIT - DETAIL_ACHAT</td><td>1,1</td><td>0,n</td><td>Un produit peut apparaitre dans 0 ou plusieurs details. Chaque detail concerne un seul produit.</td></tr>
+    <tr><td>ACHAT - VENTE</td><td>1,1</td><td>0,1</td><td>Un achat peut generer 0 ou 1 vente (quand finalise). Chaque vente correspond a un seul achat.</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Remarque pedagogique :</strong> En Merise, le MCD ne contient ni cles primaires ni cles etrangeres. Les identifiants sont implicites. Les cardinalites se lisent depuis l'entite vers l'association. Par exemple, pour CLIENT - ACHAT : "Un CLIENT passe <em>0 ou plusieurs</em> ACHATS" (cote CLIENT : 0,n) et "Un ACHAT est passe par <em>un seul</em> CLIENT" (cote ACHAT : 1,1).
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="mld">
+  <span class="phase-badge">Phase 2</span>
+  <h2>7. Modele Logique de Donnees (MLD)</h2>
+
+  <p>Le MLD traduit le MCD en un schema relationnel avec les cles primaires (PK), les cles etrangeres (FK) et les contraintes. Il est independant du SGBD.</p>
+
+  <h3>Schema relationnel</h3>
+
+  <p><strong>CLIENT</strong> (<span class="badge badge-pk">PK</span> id_client, nom, prenom, email <span class="badge badge-uq">UQ</span>, telephone, firebase_uid <span class="badge badge-uq">UQ</span>, adresse, date_inscription)</p>
+
+  <p><strong>CATEGORIE</strong> (<span class="badge badge-pk">PK</span> id_categorie, nom_categorie, description, image_url)</p>
+
+  <p><strong>PRODUIT</strong> (<span class="badge badge-pk">PK</span> id_produit, nom_produit, description, prix, image_url, quantite_stock, <span class="badge badge-fk">FK</span> id_categorie, disponibilite)</p>
+
+  <p><strong>ACHAT</strong> (<span class="badge badge-pk">PK</span> id_achat, <span class="badge badge-fk">FK</span> id_client, date_achat, montant_total, mode_reception, adresse_livraison, statut, mode_paiement)</p>
+
+  <p><strong>DETAIL_ACHAT</strong> (<span class="badge badge-pk">PK</span> id_detail, <span class="badge badge-fk">FK</span> id_achat, <span class="badge badge-fk">FK</span> id_produit, quantite, prix_unitaire, sous_total)</p>
+
+  <p><strong>VENTE</strong> (<span class="badge badge-pk">PK</span> id_vente, <span class="badge badge-fk">FK</span> id_achat <span class="badge badge-uq">UQ</span>, date_vente, montant_total, statut_paiement)</p>
+
+  <h3>Regles de derivation MCD → MLD</h3>
+  <ol>
+    <li><strong>Entites</strong> → Tables relationnelles. L'identifiant de l'entite devient la cle primaire.</li>
+    <li><strong>Association 1,n</strong> → La cle primaire du cote "1" migre comme cle etrangere du cote "n".<br>
+      Exemple : <code>id_categorie</code> migre dans PRODUIT, <code>id_client</code> migre dans ACHAT.</li>
+    <li><strong>Association 1,1 - 0,1 (ACHAT-VENTE)</strong> → La cle primaire de ACHAT migre dans VENTE avec une contrainte UNIQUE.</li>
+    <li><strong>Table associative DETAIL_ACHAT</strong> → Issue de la relation n,n decomposee entre ACHAT et PRODUIT, elle recoit les cles etrangeres des deux entites plus ses propres attributs.</li>
+  </ol>
+
+  <h3>Contraintes d'integrite</h3>
+  <table>
+    <tr><th>Contrainte</th><th>Table</th><th>Description</th></tr>
+    <tr><td><span class="badge badge-nn">NOT NULL</span></td><td>Toutes</td><td>Les champs obligatoires (nom, email, prix, etc.)</td></tr>
+    <tr><td><span class="badge badge-uq">UNIQUE</span></td><td>CLIENT</td><td>email et firebase_uid doivent etre uniques</td></tr>
+    <tr><td><span class="badge badge-uq">UNIQUE</span></td><td>VENTE</td><td>id_achat est unique (une seule vente par achat)</td></tr>
+    <tr><td>CHECK</td><td>ACHAT</td><td>mode_reception IN ('LIVRAISON', 'RETRAIT')</td></tr>
+    <tr><td>CHECK</td><td>ACHAT</td><td>statut IN ('EN_PREPARATION', 'PRETE', 'LIVREE', 'ANNULEE')</td></tr>
+    <tr><td>CHECK</td><td>PRODUIT</td><td>prix > 0, quantite_stock >= 0</td></tr>
+    <tr><td>CHECK</td><td>DETAIL_ACHAT</td><td>quantite > 0, prix_unitaire > 0</td></tr>
+    <tr><td>CHECK</td><td>VENTE</td><td>statut_paiement IN ('EN_ATTENTE', 'PAYE')</td></tr>
+    <tr><td>DEFAULT</td><td>ACHAT</td><td>statut = 'EN_PREPARATION', mode_paiement = 'A_LA_RECEPTION'</td></tr>
+    <tr><td>DEFAULT</td><td>PRODUIT</td><td>disponibilite = TRUE, quantite_stock = 0</td></tr>
+    <tr><td>ON DELETE</td><td>DETAIL_ACHAT</td><td>CASCADE sur id_achat (si commande supprimee, details aussi)</td></tr>
+  </table>
+</section>
+
+<!-- ============================================================ -->
+<section id="mpd">
+  <span class="phase-badge">Phase 2</span>
+  <h2>8. Modele Physique de Donnees (MPD / SQL)</h2>
+
+  <p>Le MPD est la traduction directe du MLD en script SQL, specifique a MySQL. Il contient la creation de la base, des tables, des contraintes, des index et des donnees de test.</p>
+
+  <pre><code>-- =====================================================
+-- FastFood App - Script SQL complet (MySQL)
+-- Modele Physique de Donnees (MPD)
+-- =====================================================
+
+-- Creation de la base de donnees
+CREATE DATABASE IF NOT EXISTS fastfood_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE fastfood_db;
+
+-- =====================================================
+-- TABLE : CATEGORIE
+-- =====================================================
+CREATE TABLE categorie (
+    id_categorie    BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nom_categorie   VARCHAR(100)  NOT NULL,
+    description     VARCHAR(500),
+    image_url       VARCHAR(500),
+    date_creation   TIMESTAMP     DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- =====================================================
+-- TABLE : CLIENT
+-- =====================================================
+CREATE TABLE client (
+    id_client        BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nom              VARCHAR(100)  NOT NULL,
+    prenom           VARCHAR(100)  NOT NULL,
+    email            VARCHAR(255)  NOT NULL UNIQUE,
+    telephone        VARCHAR(20),
+    firebase_uid     VARCHAR(128)  NOT NULL UNIQUE,
+    adresse          VARCHAR(500),
+    date_inscription TIMESTAMP     DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- =====================================================
+-- TABLE : PRODUIT
+-- =====================================================
+CREATE TABLE produit (
+    id_produit       BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nom_produit      VARCHAR(200)  NOT NULL,
+    description      VARCHAR(1000),
+    prix             DECIMAL(10,2) NOT NULL CHECK (prix > 0),
+    image_url        VARCHAR(500),
+    quantite_stock   INT           NOT NULL DEFAULT 0 CHECK (quantite_stock >= 0),
+    id_categorie     BIGINT        NOT NULL,
+    disponibilite    BOOLEAN       NOT NULL DEFAULT TRUE,
+    date_creation    TIMESTAMP     DEFAULT CURRENT_TIMESTAMP,
+    date_modification TIMESTAMP    DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_produit_categorie
+        FOREIGN KEY (id_categorie)
+        REFERENCES categorie(id_categorie)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+-- Index pour les recherches par categorie
+CREATE INDEX idx_produit_categorie ON produit(id_categorie);
+CREATE INDEX idx_produit_disponibilite ON produit(disponibilite);
+
+-- =====================================================
+-- TABLE : ACHAT (Commande)
+-- =====================================================
+CREATE TABLE achat (
+    id_achat          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id_client         BIGINT        NOT NULL,
+    date_achat        TIMESTAMP     DEFAULT CURRENT_TIMESTAMP,
+    montant_total     DECIMAL(10,2) NOT NULL DEFAULT 0,
+    mode_reception    VARCHAR(20)   NOT NULL CHECK (mode_reception IN ('LIVRAISON', 'RETRAIT')),
+    adresse_livraison VARCHAR(500),
+    statut            VARCHAR(20)   NOT NULL DEFAULT 'EN_PREPARATION'
+                      CHECK (statut IN ('EN_PREPARATION', 'PRETE', 'LIVREE', 'ANNULEE')),
+    mode_paiement     VARCHAR(30)   NOT NULL DEFAULT 'A_LA_RECEPTION',
+
+    CONSTRAINT fk_achat_client
+        FOREIGN KEY (id_client)
+        REFERENCES client(id_client)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE INDEX idx_achat_client ON achat(id_client);
+CREATE INDEX idx_achat_statut ON achat(statut);
+CREATE INDEX idx_achat_date ON achat(date_achat);
+
+-- =====================================================
+-- TABLE : DETAIL_ACHAT (Ligne de commande)
+-- =====================================================
+CREATE TABLE detail_achat (
+    id_detail      BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id_achat       BIGINT        NOT NULL,
+    id_produit     BIGINT        NOT NULL,
+    quantite       INT           NOT NULL CHECK (quantite > 0),
+    prix_unitaire  DECIMAL(10,2) NOT NULL CHECK (prix_unitaire > 0),
+    sous_total     DECIMAL(10,2) NOT NULL,
+
+    CONSTRAINT fk_detail_achat
+        FOREIGN KEY (id_achat)
+        REFERENCES achat(id_achat)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_detail_produit
+        FOREIGN KEY (id_produit)
+        REFERENCES produit(id_produit)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE INDEX idx_detail_achat ON detail_achat(id_achat);
+CREATE INDEX idx_detail_produit ON detail_achat(id_produit);
+
+-- =====================================================
+-- TABLE : VENTE
+-- =====================================================
+CREATE TABLE vente (
+    id_vente         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    id_achat         BIGINT        NOT NULL UNIQUE,
+    date_vente       TIMESTAMP     DEFAULT CURRENT_TIMESTAMP,
+    montant_total    DECIMAL(10,2) NOT NULL,
+    statut_paiement  VARCHAR(20)   NOT NULL DEFAULT 'EN_ATTENTE'
+                     CHECK (statut_paiement IN ('EN_ATTENTE', 'PAYE')),
+
+    CONSTRAINT fk_vente_achat
+        FOREIGN KEY (id_achat)
+        REFERENCES achat(id_achat)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE INDEX idx_vente_date ON vente(date_vente);
+CREATE INDEX idx_vente_statut ON vente(statut_paiement);
+
+-- =====================================================
+-- DONNEES DE TEST
+-- =====================================================
+
+-- Categories
+INSERT INTO categorie (nom_categorie, description) VALUES
+('Hamburgers', 'Burgers classiques, cheese burgers et doubles'),
+('Pizzas', 'Pizzas de differentes tailles et garnitures'),
+('Sandwichs', 'Sandwichs chauds et froids'),
+('Tacos', 'Tacos et wraps varies'),
+('Boissons', 'Sodas, jus de fruits, eau et boissons chaudes');
+
+-- Produits
+INSERT INTO produit (nom_produit, description, prix, quantite_stock, id_categorie) VALUES
+-- Hamburgers
+('Classic Burger', 'Steak de boeuf, salade, tomate, oignon, sauce maison', 450.00, 50, 1),
+('Cheese Burger', 'Steak de boeuf, cheddar fondu, salade, tomate', 500.00, 50, 1),
+('Double Burger', 'Double steak, double cheddar, salade, sauce speciale', 700.00, 30, 1),
+('Chicken Burger', 'Filet de poulet pane, salade, sauce mayo', 480.00, 40, 1),
+-- Pizzas
+('Pizza Margherita', 'Tomate, mozzarella, basilic', 800.00, 25, 2),
+('Pizza Reine', 'Tomate, mozzarella, jambon, champignons', 900.00, 25, 2),
+('Pizza 4 Fromages', 'Mozzarella, gorgonzola, chevre, parmesan', 950.00, 20, 2),
+-- Sandwichs
+('Sandwich Poulet', 'Poulet grille, salade, tomate, sauce', 350.00, 40, 3),
+('Sandwich Thon', 'Thon, mais, salade, mayo', 380.00, 35, 3),
+('Panini Viande', 'Viande hachee, fromage fondu, poivrons', 420.00, 30, 3),
+-- Tacos
+('Tacos Classique', 'Viande, frites, fromage, sauce blanche', 400.00, 40, 4),
+('Tacos Mixte', 'Viande et poulet, frites, fromage, sauce algerienne', 500.00, 35, 4),
+('Wrap Poulet', 'Poulet, crudites, sauce curry', 380.00, 30, 4),
+-- Boissons
+('Coca-Cola 33cl', 'Coca-Cola canette 33cl', 100.00, 100, 5),
+('Jus d''Orange', 'Jus d''orange frais 25cl', 150.00, 60, 5),
+('Eau Minerale 50cl', 'Eau minerale 50cl', 50.00, 200, 5),
+('Cafe', 'Cafe expresso', 80.00, 100, 5);
+
+-- Client de test
+INSERT INTO client (nom, prenom, email, telephone, firebase_uid, adresse) VALUES
+('Dupont', 'Jean', 'jean.dupont@email.com', '0612345678', 'firebase_test_uid_001', '12 Rue de la Paix, Alger'),
+('Martin', 'Marie', 'marie.martin@email.com', '0698765432', 'firebase_test_uid_002', '5 Avenue des Champs, Oran');
+
+-- Commandes de test
+INSERT INTO achat (id_client, montant_total, mode_reception, adresse_livraison, statut) VALUES
+(1, 1050.00, 'LIVRAISON', '12 Rue de la Paix, Alger', 'EN_PREPARATION'),
+(2, 1300.00, 'RETRAIT', NULL, 'PRETE');
+
+-- Details de commande
+INSERT INTO detail_achat (id_achat, id_produit, quantite, prix_unitaire, sous_total) VALUES
+(1, 2, 1, 500.00, 500.00),   -- 1 Cheese Burger
+(1, 14, 2, 100.00, 200.00),  -- 2 Coca-Cola
+(1, 11, 1, 400.00, 400.00),  -- 1 Tacos Classique
+(2, 5, 1, 800.00, 800.00),   -- 1 Pizza Margherita
+(2, 12, 1, 500.00, 500.00);  -- 1 Tacos Mixte
+
+-- Vente de test (commande 2 finalisee)
+INSERT INTO vente (id_achat, montant_total, statut_paiement) VALUES
+(2, 1300.00, 'PAYE');
+</code></pre>
+
+  <h3>Explication des choix techniques</h3>
+  <table>
+    <tr><th>Choix</th><th>Justification</th></tr>
+    <tr><td>BIGINT AUTO_INCREMENT</td><td>Cles primaires auto-incrementees pour chaque table</td></tr>
+    <tr><td>DECIMAL(10,2)</td><td>Type monetaire precis pour les prix et montants</td></tr>
+    <tr><td>VARCHAR avec tailles</td><td>Chaines de taille variable, economie d'espace</td></tr>
+    <tr><td>TIMESTAMP</td><td>Dates avec fuseau horaire, valeur par defaut automatique</td></tr>
+    <tr><td>ENGINE=InnoDB</td><td>Support des transactions et des cles etrangeres</td></tr>
+    <tr><td>ON DELETE CASCADE</td><td>Suppression en cascade des details quand un achat est supprime</td></tr>
+    <tr><td>ON DELETE RESTRICT</td><td>Empeche la suppression d'un client ayant des commandes</td></tr>
+    <tr><td>INDEX</td><td>Index sur les colonnes frequemment filtrees (statut, date, FK)</td></tr>
+    <tr><td>CHECK constraints</td><td>Validation des valeurs au niveau de la base de donnees</td></tr>
+    <tr><td>utf8mb4</td><td>Support complet de l'Unicode (accents, emojis)</td></tr>
+  </table>
+
+  <div class="note">
+    <strong>Remarque sur les prix :</strong> Les prix dans la table <code>detail_achat</code> sont figes au moment de la commande (<code>prix_unitaire</code>). Meme si le vendeur modifie le prix d'un produit apres coup, l'historique des commandes reste coherent. C'est un principe fondamental en gestion commerciale.
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<section id="archi">
+  <span class="phase-badge">Phase 2</span>
+  <h2>9. Architecture technique</h2>
+
+  <div class="diagram-title">Architecture globale du systeme</div>
+  <div class="mermaid">
+graph TB
+    subgraph Mobile[Application Android]
+        UI[Interfaces XML]
+        Act[Activities Java]
+        Net[Couche Reseau - Retrofit]
+    end
+
+    subgraph Firebase[Services Firebase]
+        FA[Firebase Authentication]
+        FS[Firebase Storage]
+    end
+
+    subgraph Backend[Serveur Spring Boot]
+        Ctrl[Controllers REST]
+        Svc[Services]
+        Repo[Repositories - JPA]
+    end
+
+    subgraph BDD[Base de Donnees]
+        MySQL[(MySQL)]
+    end
+
+    UI --> Act
+    Act --> Net
+    Act --> FA
+    Act --> FS
+    Net -->|HTTP REST JSON| Ctrl
+    Ctrl --> Svc
+    Svc --> Repo
+    Repo -->|JDBC / JPA| MySQL
+
+    style Mobile fill:#E8F6F3,stroke:#1ABC9C
+    style Firebase fill:#FEF9E7,stroke:#F39C12
+    style Backend fill:#EBF5FB,stroke:#3498DB
+    style BDD fill:#FDEDEC,stroke:#E74C3C
+  </div>
+
+  <h3>Flux de communication</h3>
+  <ol>
+    <li><strong>Authentification :</strong> L'app Android communique directement avec Firebase Auth pour l'inscription, la connexion et la gestion des sessions.</li>
+    <li><strong>Images :</strong> L'app Android envoie les images des produits vers Firebase Storage et recupere les URL pour les stocker dans MySQL.</li>
+    <li><strong>Donnees metier :</strong> Toutes les operations CRUD passent par l'API REST Spring Boot qui interagit avec MySQL.</li>
+    <li><strong>Securite :</strong> Le backend peut valider les tokens Firebase pour securiser les endpoints.</li>
+  </ol>
+
+  <h3>Organisation du projet Android</h3>
+  <pre><code>app/src/main/java/com/fastfood/app/
+  |-- activities/
+  |     |-- SplashActivity.java
+  |     |-- LoginActivity.java
+  |     |-- RegisterActivity.java
+  |     |-- client/
+  |     |     |-- HomeClientActivity.java
+  |     |     |-- ProductListActivity.java
+  |     |     |-- ProductDetailActivity.java
+  |     |     |-- CartActivity.java
+  |     |     |-- CheckoutActivity.java
+  |     |     |-- OrdersActivity.java
+  |     |     |-- OrderDetailActivity.java
+  |     |     |-- ProfileActivity.java
+  |     |-- admin/
+  |           |-- AdminDashboardActivity.java
+  |           |-- ManageProductsActivity.java
+  |           |-- AddEditProductActivity.java
+  |           |-- ManageOrdersActivity.java
+  |           |-- AdminOrderDetailActivity.java
+  |           |-- ManageClientsActivity.java
+  |           |-- ManageSalesActivity.java
+  |           |-- ManageStockActivity.java
+  |-- adapters/
+  |     |-- CategorieAdapter.java
+  |     |-- ProduitAdapter.java
+  |     |-- CartAdapter.java
+  |     |-- OrderAdapter.java
+  |     |-- DetailAchatAdapter.java
+  |     |-- ClientAdapter.java
+  |     |-- VenteAdapter.java
+  |-- models/
+  |     |-- Client.java
+  |     |-- Categorie.java
+  |     |-- Produit.java
+  |     |-- Achat.java
+  |     |-- DetailAchat.java
+  |     |-- Vente.java
+  |     |-- CartItem.java
+  |-- network/
+  |     |-- ApiClient.java
+  |     |-- ApiService.java
+  |-- utils/
+        |-- CartManager.java
+        |-- SessionManager.java
+        |-- Constants.java</code></pre>
+
+  <h3>Organisation du projet Spring Boot</h3>
+  <pre><code>src/main/java/com/fastfood/api/
+  |-- FastFoodApiApplication.java
+  |-- config/
+  |     |-- CorsConfig.java
+  |-- entity/
+  |     |-- Client.java
+  |     |-- Categorie.java
+  |     |-- Produit.java
+  |     |-- Achat.java
+  |     |-- DetailAchat.java
+  |     |-- Vente.java
+  |-- repository/
+  |     |-- ClientRepository.java
+  |     |-- CategorieRepository.java
+  |     |-- ProduitRepository.java
+  |     |-- AchatRepository.java
+  |     |-- DetailAchatRepository.java
+  |     |-- VenteRepository.java
+  |-- service/
+  |     |-- ClientService.java
+  |     |-- CategorieService.java
+  |     |-- ProduitService.java
+  |     |-- AchatService.java
+  |     |-- VenteService.java
+  |     |-- StockService.java
+  |-- controller/
+  |     |-- ClientController.java
+  |     |-- CategorieController.java
+  |     |-- ProduitController.java
+  |     |-- AchatController.java
+  |     |-- VenteController.java
+  |     |-- StockController.java
+  |-- dto/
+        |-- AchatRequest.java
+        |-- DetailAchatDTO.java
+        |-- StatistiquesDTO.java</code></pre>
+</section>
+
+<!-- ============================================================ -->
+<section id="regles">
+  <span class="phase-badge">Phase 2</span>
+  <h2>10. Regles metier</h2>
+
+  <h3>10.1 Regles de gestion des commandes</h3>
+  <table>
+    <tr><th>Regle</th><th>Description</th></tr>
+    <tr><td>RG01</td><td>Un client doit etre authentifie pour passer une commande</td></tr>
+    <tr><td>RG02</td><td>Une commande doit contenir au moins un produit</td></tr>
+    <tr><td>RG03</td><td>La quantite commandee ne peut pas depasser le stock disponible</td></tr>
+    <tr><td>RG04</td><td>Le stock est decremente au moment de la validation de la commande</td></tr>
+    <tr><td>RG05</td><td>Si mode_reception = LIVRAISON, l'adresse de livraison est obligatoire</td></tr>
+    <tr><td>RG06</td><td>Le prix unitaire est fige dans detail_achat au moment de la commande</td></tr>
+    <tr><td>RG07</td><td>Le montant_total est la somme des sous_total de tous les detail_achat</td></tr>
+  </table>
+
+  <h3>10.2 Transitions de statut autorisees</h3>
+  <div class="diagram-title">Machine a etats - Statuts de commande</div>
+  <div class="mermaid">
+stateDiagram-v2
+    [*] --> EN_PREPARATION : Commande validee
+    EN_PREPARATION --> PRETE : Vendeur marque comme prete
+    EN_PREPARATION --> ANNULEE : Client ou Vendeur annule
+    PRETE --> LIVREE : Vendeur confirme livraison/retrait
+    PRETE --> ANNULEE : Vendeur annule
+    LIVREE --> [*]
+    ANNULEE --> [*]
+  </div>
+
+  <table>
+    <tr><th>Regle</th><th>Description</th></tr>
+    <tr><td>RG08</td><td>EN_PREPARATION → PRETE : seul le vendeur peut effectuer cette transition</td></tr>
+    <tr><td>RG09</td><td>PRETE → LIVREE : seul le vendeur confirme la livraison ou le retrait</td></tr>
+    <tr><td>RG10</td><td>Annulation : possible uniquement si le statut est EN_PREPARATION ou PRETE</td></tr>
+    <tr><td>RG11</td><td>Une commande LIVREE ne peut plus etre modifiee ni annulee</td></tr>
+    <tr><td>RG12</td><td>Le client ne peut annuler que ses propres commandes EN_PREPARATION</td></tr>
+    <tr><td>RG13</td><td>Quand une commande est annulee, le stock est re-incremente</td></tr>
+  </table>
+
+  <h3>10.3 Regles de vente</h3>
+  <table>
+    <tr><th>Regle</th><th>Description</th></tr>
+    <tr><td>RG14</td><td>Une vente est creee automatiquement quand une commande passe au statut LIVREE</td></tr>
+    <tr><td>RG15</td><td>Le statut de paiement initial est EN_ATTENTE</td></tr>
+    <tr><td>RG16</td><td>Le vendeur confirme le paiement apres reception (statut → PAYE)</td></tr>
+    <tr><td>RG17</td><td>Une commande annulee ne genere pas de vente</td></tr>
+  </table>
+
+  <h3>10.4 Regles de stock</h3>
+  <table>
+    <tr><th>Regle</th><th>Description</th></tr>
+    <tr><td>RG18</td><td>Un produit avec quantite_stock = 0 ne peut pas etre commande</td></tr>
+    <tr><td>RG19</td><td>Alerte automatique quand quantite_stock &lt; 5 (seuil configurable)</td></tr>
+    <tr><td>RG20</td><td>Le vendeur peut ajuster manuellement les stocks</td></tr>
+    <tr><td>RG21</td><td>Un produit avec disponibilite = FALSE n'apparait pas dans le catalogue client</td></tr>
+  </table>
+
+  <div class="success">
+    <strong>Phase 1 et Phase 2 terminees.</strong> L'analyse des besoins, les diagrammes UML (cas d'utilisation, classes, sequences), la modelisation Merise (MCD, MLD, MPD) et le script SQL sont complets et coherents. Le projet est pret pour la Phase 3 (creation de la base de donnees) et la Phase 4 (developpement du backend Spring Boot).
+  </div>
+</section>
+
+</div>
+
+<div class="footer">
+  FastFood App - Projet Universitaire - Document de Conception v1.0
+</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'default',
+    themeVariables: {
+      primaryColor: '#E84C3D',
+      primaryTextColor: '#2C3E50',
+      primaryBorderColor: '#C0392B',
+      lineColor: '#7F8C8D',
+      secondaryColor: '#EBF5FB',
+      tertiaryColor: '#F9F9F9'
+    },
+    flowchart: { useMaxWidth: true, htmlLabels: true },
+    sequence: { useMaxWidth: true },
+    er: { useMaxWidth: true }
+  });
+</script>
+
+</body>
+</html>
