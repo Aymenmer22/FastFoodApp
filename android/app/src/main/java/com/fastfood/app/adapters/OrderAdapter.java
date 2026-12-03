@@ -32,6 +32,12 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.ViewHolder> 
         this.listener = listener;
     }
 
+    public void updateList(List<Achat> newList) {
+        this.achats.clear();
+        this.achats.addAll(newList);
+        notifyDataSetChanged();
+    }
+
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {

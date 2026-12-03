@@ -17,6 +17,10 @@ public class CartItem {
     public int getQuantite() { return quantite; }
     public void setQuantite(int quantite) { this.quantite = quantite; }
 
+    public String getNomProduit() { return produit != null ? produit.getNomProduit() : ""; }
+    public double getPrix() { return produit != null ? produit.getPrix() : 0; }
+    public String getImageUrl() { return produit != null ? produit.getImageUrl() : null; }
+
     public double getSousTotal() {
         return produit.getPrix() * quantite;
     }

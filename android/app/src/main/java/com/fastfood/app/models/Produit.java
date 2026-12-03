@@ -45,6 +45,7 @@ public class Produit {
     public Categorie getCategorie() { return categorie; }
     public void setCategorie(Categorie categorie) { this.categorie = categorie; }
     public boolean isDisponibilite() { return disponibilite; }
+    public boolean getDisponibilite() { return disponibilite; }
     public void setDisponibilite(boolean disponibilite) { this.disponibilite = disponibilite; }
 
     public boolean isEnStock() { return quantiteStock > 0 && disponibilite; }

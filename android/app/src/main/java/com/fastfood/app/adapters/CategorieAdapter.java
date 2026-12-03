@@ -33,6 +33,12 @@ public class CategorieAdapter extends RecyclerView.Adapter<CategorieAdapter.View
         this.listener = listener;
     }
 
+    public void updateList(List<Categorie> newList) {
+        this.categories.clear();
+        this.categories.addAll(newList);
+        notifyDataSetChanged();
+    }
+
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {

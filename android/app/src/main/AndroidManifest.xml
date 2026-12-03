@@ -46,6 +46,7 @@
         <activity android:name=".activities.admin.AdminOrderDetailActivity" />
         <activity android:name=".activities.admin.ManageSalesActivity" />
         <activity android:name=".activities.admin.ManageStockActivity" />
+        <activity android:name=".activities.admin.ManageClientsActivity" />
 
     </application>
 </manifest>
