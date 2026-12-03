@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#E84C3D</color>
+    <color name="primary_dark">#C0392B</color>
+    <color name="primary_light">#FADBD8</color>
+    <color name="accent">#E84C3D</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="text_primary">#2C3E50</color>
+    <color name="text_secondary">#7F8C8D</color>
+    <color name="background">#F5F5F5</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="divider">#ECF0F1</color>
+    <color name="success">#27AE60</color>
+    <color name="warning">#F39C12</color>
+    <color name="error">#E74C3C</color>
+    <color name="status_preparation">#3498DB</color>
+    <color name="status_prete">#F39C12</color>
+    <color name="status_livree">#27AE60</color>
+    <color name="status_annulee">#E74C3C</color>
+</resources>

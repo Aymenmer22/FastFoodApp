@@ -1,0 +1,27 @@
+package com.fastfood.app.network;
+
+import retrofit2.Retrofit;
+import retrofit2.converter.gson.GsonConverterFactory;
+
+public class ApiClient {
+
+    // 10.0.2.2 est l'adresse de la machine hote depuis l'emulateur Android
+    // Remplacer par l'adresse IP du serveur en production
+    private static final String BASE_URL = "http://10.0.2.2:8080/";
+
+    private static Retrofit retrofit;
+
+    public static Retrofit getRetrofit() {
+        if (retrofit == null) {
+            retrofit = new Retrofit.Builder()
+                    .baseUrl(BASE_URL)
+                    .addConverterFactory(GsonConverterFactory.create())
+                    .build();
+        }
+        return retrofit;
+    }
+
+    public static ApiService getApiService() {
+        return getRetrofit().create(ApiService.class);
+    }
+}

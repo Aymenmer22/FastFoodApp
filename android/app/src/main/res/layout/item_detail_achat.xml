@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingVertical="8dp"
+    android:gravity="center_vertical">
+
+    <TextView
+        android:id="@+id/tvDetailNom"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="3"
+        android:text="Produit"
+        android:textSize="14sp"
+        android:textColor="#2C3E50" />
+
+    <TextView
+        android:id="@+id/tvDetailQuantite"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:text="x1"
+        android:textSize="13sp"
+        android:textColor="#7F8C8D"
+        android:textAlignment="center" />
+
+    <TextView
+        android:id="@+id/tvDetailPrixUnit"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.5"
+        android:text="500 DA"
+        android:textSize="13sp"
+        android:textColor="#7F8C8D"
+        android:textAlignment="center" />
+
+    <TextView
+        android:id="@+id/tvDetailSousTotal"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.5"
+        android:text="500 DA"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#2C3E50"
+        android:textAlignment="textEnd" />
+
+</LinearLayout>

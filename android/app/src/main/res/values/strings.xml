@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FastFood App</string>
+
+    <!-- Authentification -->
+    <string name="login_title">Connexion</string>
+    <string name="register_title">Inscription</string>
+    <string name="email">Email</string>
+    <string name="password">Mot de passe</string>
+    <string name="confirm_password">Confirmer le mot de passe</string>
+    <string name="nom">Nom</string>
+    <string name="prenom">Prenom</string>
+    <string name="telephone">Telephone</string>
+    <string name="adresse">Adresse</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="btn_register">Creer un compte</string>
+    <string name="no_account">Pas encore de compte ?</string>
+    <string name="has_account">Deja un compte ?</string>
+    <string name="forgot_password">Mot de passe oublie ?</string>
+
+    <!-- Client -->
+    <string name="home_title">Trouvez votre plat prefere</string>
+    <string name="search_hint">Que souhaitez-vous commander ?</string>
+    <string name="categories">Categories</string>
+    <string name="popular_menu">Menu Populaire</string>
+    <string name="view_more">Voir plus</string>
+    <string name="add_to_cart">Ajouter au panier</string>
+    <string name="cart_title">Mon Panier</string>
+    <string name="cart_empty">Votre panier est vide</string>
+    <string name="sous_total">Sous-total</string>
+    <string name="delivery_charge">Frais de livraison</string>
+    <string name="total">Total</string>
+    <string name="checkout">Commander</string>
+    <string name="place_order">Valider la commande</string>
+    <string name="order_confirmed">Commande confirmee !</string>
+
+    <!-- Commande -->
+    <string name="orders_title">Mes Commandes</string>
+    <string name="order_detail_title">Detail de la commande</string>
+    <string name="order_number">Commande #%d</string>
+    <string name="status_en_preparation">En preparation</string>
+    <string name="status_prete">Prete</string>
+    <string name="status_livree">Livree</string>
+    <string name="status_annulee">Annulee</string>
+    <string name="cancel_order">Annuler la commande</string>
+
+    <!-- Mode de reception -->
+    <string name="mode_reception">Mode de reception</string>
+    <string name="livraison">Livraison a domicile</string>
+    <string name="retrait">Retrait au restaurant</string>
+    <string name="delivery_address">Adresse de livraison</string>
+    <string name="payment_on_delivery">Paiement a la reception</string>
+
+    <!-- Profil -->
+    <string name="profile_title">Mon Profil</string>
+    <string name="edit_profile">Modifier le profil</string>
+    <string name="save">Enregistrer</string>
+    <string name="logout">Deconnexion</string>
+
+    <!-- Admin -->
+    <string name="admin_dashboard">Tableau de bord</string>
+    <string name="manage_products">Gestion des produits</string>
+    <string name="manage_orders">Gestion des commandes</string>
+    <string name="manage_clients">Gestion des clients</string>
+    <string name="manage_sales">Gestion des ventes</string>
+    <string name="manage_stock">Gestion du stock</string>
+    <string name="add_product">Ajouter un produit</string>
+    <string name="edit_product">Modifier le produit</string>
+    <string name="product_name">Nom du produit</string>
+    <string name="product_description">Description</string>
+    <string name="product_price">Prix</string>
+    <string name="product_stock">Quantite en stock</string>
+    <string name="product_category">Categorie</string>
+    <string name="select_image">Choisir une image</string>
+    <string name="delete">Supprimer</string>
+    <string name="confirm_delete">Confirmer la suppression</string>
+    <string name="confirm_delete_msg">Voulez-vous vraiment supprimer cet element ?</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+    <string name="cancel">Annuler</string>
+    <string name="ok">OK</string>
+
+    <!-- Stats -->
+    <string name="total_orders">Total commandes</string>
+    <string name="total_sales">Chiffre d\'affaires</string>
+    <string name="total_clients">Total clients</string>
+    <string name="low_stock">Stock faible</string>
+    <string name="currency_format">%,.2f DA</string>
+
+    <!-- Erreurs -->
+    <string name="error_generic">Une erreur est survenue</string>
+    <string name="error_network">Erreur de connexion au serveur</string>
+    <string name="error_fields_required">Veuillez remplir tous les champs</string>
+    <string name="error_passwords_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="error_email_invalid">Email invalide</string>
+    <string name="error_password_short">Le mot de passe doit contenir au moins 6 caracteres</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_orders">Commandes</string>
+    <string name="nav_profile">Profil</string>
+    <string name="nav_cart">Panier</string>
+</resources>

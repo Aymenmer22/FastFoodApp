@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="28dp"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="FastFood"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#E84C3D" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Commandez votre repas prefere"
+            android:textSize="13sp"
+            android:textColor="#95A5A6" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Connectez-vous"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#2C3E50" />
+
+        <EditText
+            android:id="@+id/etLoginEmail"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/bg_edit_text"
+            android:hint="Email"
+            android:inputType="textEmailAddress"
+            android:textSize="14sp"
+            android:drawableStart="@android:drawable/ic_dialog_email"
+            android:drawablePadding="10dp" />
+
+        <EditText
+            android:id="@+id/etLoginPassword"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_edit_text"
+            android:hint="Mot de passe"
+            android:inputType="textPassword"
+            android:textSize="14sp"
+            android:drawableStart="@android:drawable/ic_lock_idle_lock"
+            android:drawablePadding="10dp" />
+
+        <TextView
+            android:id="@+id/tvForgotPassword"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="10dp"
+            android:text="Mot de passe oublie ?"
+            android:textSize="13sp"
+            android:textColor="#E84C3D" />
+
+        <Button
+            android:id="@+id/btnLogin"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_button_rounded"
+            android:text="Se connecter"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            android:textAllCaps="false" />
+
+        <ProgressBar
+            android:id="@+id/progressLogin"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Ou continuer avec"
+            android:textSize="13sp"
+            android:textColor="#95A5A6" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="14dp"
+            android:gravity="center">
+
+            <Button
+                android:layout_width="130dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_button_rounded_outline"
+                android:text="Google"
+                android:textColor="#2C3E50"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:layout_marginEnd="10dp" />
+
+            <Button
+                android:layout_width="130dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_button_rounded_outline"
+                android:text="Facebook"
+                android:textColor="#2C3E50"
+                android:textSize="13sp"
+                android:textAllCaps="false" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pas encore de compte ? "
+                android:textSize="13sp"
+                android:textColor="#95A5A6" />
+
+            <TextView
+                android:id="@+id/tvGoToRegister"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Creer un compte"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="#E84C3D" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FastFoodApp"
+        android:usesCleartextTraffic="true">
+
+        <!-- Ecran de demarrage -->
+        <activity
+            android:name=".activities.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.FastFoodApp.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Authentification -->
+        <activity android:name=".activities.LoginActivity" />
+        <activity android:name=".activities.RegisterActivity" />
+
+        <!-- Espace Client -->
+        <activity android:name=".activities.client.HomeClientActivity" />
+        <activity android:name=".activities.client.ProductListActivity" />
+        <activity android:name=".activities.client.ProductDetailActivity" />
+        <activity android:name=".activities.client.CartActivity" />
+        <activity android:name=".activities.client.CheckoutActivity" />
+        <activity android:name=".activities.client.OrdersActivity" />
+        <activity android:name=".activities.client.OrderDetailActivity" />
+        <activity android:name=".activities.client.ProfileActivity" />
+
+        <!-- Espace Vendeur (Admin) -->
+        <activity android:name=".activities.admin.AdminDashboardActivity" />
+        <activity android:name=".activities.admin.ManageProductsActivity" />
+        <activity android:name=".activities.admin.AddEditProductActivity" />
+        <activity android:name=".activities.admin.ManageOrdersActivity" />
+        <activity android:name=".activities.admin.AdminOrderDetailActivity" />
+        <activity android:name=".activities.admin.ManageSalesActivity" />
+        <activity android:name=".activities.admin.ManageStockActivity" />
+
+    </application>
+</manifest>
