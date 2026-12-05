@@ -11,9 +11,9 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.fastfood.app.R;
+import com.fastfood.app.utils.DateUtils;
 import com.fastfood.app.models.Vente;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -22,7 +22,6 @@ public class VenteAdapter extends RecyclerView.Adapter<VenteAdapter.ViewHolder> 
 
     private List<Vente> ventes = new ArrayList<>();
     private OnVenteClickListener listener;
-    private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.FRANCE);
 
     public interface OnVenteClickListener {
         void onVenteClick(Vente vente);
@@ -56,7 +55,7 @@ public class VenteAdapter extends RecyclerView.Adapter<VenteAdapter.ViewHolder> 
         }
 
         if (vente.getDateVente() != null) {
-            holder.tvVenteDate.setText(dateFormat.format(vente.getDateVente()));
+            holder.tvVenteDate.setText(DateUtils.format(vente.getDateVente(), true));
         }
 
         holder.tvVenteMontant.setText(String.format(Locale.FRANCE, "%.2f DA", vente.getMontantTotal()));

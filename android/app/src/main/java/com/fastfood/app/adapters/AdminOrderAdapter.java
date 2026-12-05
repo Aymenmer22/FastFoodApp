@@ -12,9 +12,9 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.fastfood.app.R;
+import com.fastfood.app.utils.DateUtils;
 import com.fastfood.app.models.Achat;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -23,7 +23,6 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
 
     private List<Achat> achats = new ArrayList<>();
     private OnOrderClickListener listener;
-    private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.FRANCE);
 
     public interface OnOrderClickListener {
         void onOrderClick(Achat achat);
@@ -59,7 +58,7 @@ public class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.Vi
         }
 
         if (achat.getDateAchat() != null) {
-            holder.tvOrderDate.setText(dateFormat.format(achat.getDateAchat()));
+            holder.tvOrderDate.setText(DateUtils.format(achat.getDateAchat(), true));
         }
 
         holder.tvOrderTotal.setText(String.format(Locale.FRANCE, "%.2f DA", achat.getMontantTotal()));

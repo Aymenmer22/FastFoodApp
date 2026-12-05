@@ -120,7 +120,7 @@ public class ManageOrdersActivity extends AppCompatActivity {
                 }
             }
         }
-        adapter.setOrders(filtered);
+        adapter.setAchats(filtered);
         tvEmpty.setVisibility(filtered.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }

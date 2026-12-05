@@ -9,9 +9,9 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.fastfood.app.R;
+import com.fastfood.app.utils.DateUtils;
 import com.fastfood.app.models.Client;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -20,7 +20,6 @@ public class ClientAdapter extends RecyclerView.Adapter<ClientAdapter.ViewHolder
 
     private List<Client> clients = new ArrayList<>();
     private OnClientClickListener listener;
-    private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.FRANCE);
 
     public interface OnClientClickListener {
         void onClientClick(Client client);
@@ -52,7 +51,7 @@ public class ClientAdapter extends RecyclerView.Adapter<ClientAdapter.ViewHolder
         holder.tvClientPhone.setText(client.getTelephone() != null ? client.getTelephone() : "—");
 
         if (client.getDateInscription() != null) {
-            holder.tvClientDate.setText("Inscrit le " + dateFormat.format(client.getDateInscription()));
+            holder.tvClientDate.setText("Inscrit le " + DateUtils.format(client.getDateInscription(), false));
         }
 
         holder.itemView.setOnClickListener(v -> {

@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.fastfood.app.R;
+import com.fastfood.app.utils.DateUtils;
 import com.fastfood.app.models.Achat;
 
 import java.util.List;
@@ -49,7 +50,7 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.ViewHolder> 
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Achat achat = achats.get(position);
         holder.tvOrderId.setText("Commande #" + achat.getIdAchat());
-        holder.tvOrderDate.setText(achat.getDateAchat() != null ? achat.getDateAchat() : "");
+        holder.tvOrderDate.setText(DateUtils.format(achat.getDateAchat(), true));
         holder.tvOrderTotal.setText(String.format("%.0f DA", achat.getMontantTotal()));
 
         int itemCount = achat.getDetails() != null ? achat.getDetails().size() : 0;

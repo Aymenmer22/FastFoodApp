@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.fastfood.app.R;
+import com.fastfood.app.utils.DateUtils;
 import com.fastfood.app.adapters.DetailAchatAdapter;
 import com.fastfood.app.models.Achat;
 import com.fastfood.app.models.DetailAchat;
@@ -88,7 +89,7 @@ public class OrderDetailActivity extends AppCompatActivity {
 
     private void displayOrder(Achat achat) {
         tvOrderNumber.setText("Commande #" + achat.getIdAchat());
-        tvOrderDate.setText(achat.getDateAchat());
+        tvOrderDate.setText(DateUtils.format(achat.getDateAchat(), true));
         tvOrderTotal.setText(String.format("%.2f DA", achat.getMontantTotal()));
 
         String statut = achat.getStatut();

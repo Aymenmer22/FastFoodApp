@@ -14,13 +14,13 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.fastfood.app.R;
+import com.fastfood.app.utils.DateUtils;
 import com.fastfood.app.adapters.DetailAchatAdapter;
 import com.fastfood.app.models.Achat;
 import com.fastfood.app.network.ApiClient;
 import com.fastfood.app.network.ApiService;
 import com.google.android.material.button.MaterialButton;
 
-import java.text.SimpleDateFormat;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -96,11 +96,10 @@ public class AdminOrderDetailActivity extends AppCompatActivity {
     }
 
     private void displayOrder() {
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.FRANCE);
 
         tvOrderNumber.setText("Commande #" + currentAchat.getIdAchat());
         if (currentAchat.getDateAchat() != null) {
-            tvDate.setText("Date: " + sdf.format(currentAchat.getDateAchat()));
+            tvDate.setText("Date: " + DateUtils.format(currentAchat.getDateAchat(), true));
         }
         tvStatus.setText("Statut: " + currentAchat.getStatut());
         tvMode.setText("Mode: " + (currentAchat.getModeReception() != null ?

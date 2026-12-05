@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.fastfood.app.R;
+import com.fastfood.app.utils.DateUtils;
 import com.fastfood.app.activities.LoginActivity;
 import com.fastfood.app.models.Client;
 import com.fastfood.app.network.ApiClient;
@@ -93,7 +94,7 @@ public class ProfileActivity extends AppCompatActivity {
                     tvPhone.setText(client.getTelephone() != null ? client.getTelephone() : "-");
                     tvAddress.setText(client.getAdresse() != null ? client.getAdresse() : "-");
                     tvDate.setText(client.getDateInscription() != null ?
-                            client.getDateInscription() : "-");
+                            DateUtils.format(client.getDateInscription(), false) : "-");
                 }
             }
 
