@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Pain du dessus -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,50 C30,36 40,28 54,28 C68,28 78,36 78,50 Z" />
+    <!-- Steak -->
+    <path
+        android:fillColor="#FFD9D3"
+        android:pathData="M28,55 L80,55 L80,62 L28,62 Z" />
+    <!-- Pain du dessous -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,67 L78,67 C78,75 72,80 64,80 L44,80 C36,80 30,75 30,67 Z" />
+</vector>
