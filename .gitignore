@@ -1,0 +1,40 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+*.class
+*.jar
+*.war
+target/
+*/build/
+
+# Logs
+*.log
+
+# Android
+android/local.properties
+android/.gradle/
+android/app/build/
+android/build/
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+*.apk
+*.aab
+
+# Firebase - ne pas commiter les cles
+google-services.json
+
+# Backend
+backend/.mvn/
+
+# Secrets
+.env
+*.key
+*.jks

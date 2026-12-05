@@ -101,7 +101,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
                     tvTotalOrders.setText(String.valueOf(stats.getNombreTotalCommandes()));
                     tvInPreparation.setText(String.valueOf(stats.getCommandesEnPreparation()));
                     tvRevenue.setText(String.format(Locale.FRANCE, "%.0f DA",
-                            stats.getChiffreAffairesTotal() != null ? stats.getChiffreAffairesTotal() : 0));
+                            stats.getChiffreAffairesTotal()));
                     tvClients.setText(String.valueOf(stats.getNombreClients()));
                     tvProducts.setText(String.valueOf(stats.getNombreProduits()));
                     tvLowStock.setText(String.valueOf(stats.getProduitsStockFaible()));
