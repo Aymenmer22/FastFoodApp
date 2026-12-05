@@ -3,8 +3,11 @@
 -- Modele Physique de Donnees (MPD)
 -- =====================================================
 
+-- Recreation propre : le script peut etre relance sans creer de doublons
+DROP DATABASE IF EXISTS fastfood_db;
+
 -- Creation de la base de donnees
-CREATE DATABASE IF NOT EXISTS fastfood_db
+CREATE DATABASE fastfood_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
