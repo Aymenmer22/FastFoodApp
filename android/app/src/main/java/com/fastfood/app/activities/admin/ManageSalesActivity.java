@@ -50,7 +50,7 @@ public class ManageSalesActivity extends AppCompatActivity {
 
         recyclerView = findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        adapter = new VenteAdapter();
+        adapter = new VenteAdapter(null);
         recyclerView.setAdapter(adapter);
 
         loadVentes();
@@ -78,7 +78,7 @@ public class ManageSalesActivity extends AppCompatActivity {
                     tvTotalVentes.setText(String.valueOf(ventes.size()));
                     double total = 0;
                     for (Vente v : ventes) {
-                        if (v.getMontantTotal() != null) total += v.getMontantTotal();
+                        total += v.getMontantTotal();
                     }
                     tvChiffreAffaires.setText(String.format(Locale.FRANCE, "%.0f DA", total));
                 }
