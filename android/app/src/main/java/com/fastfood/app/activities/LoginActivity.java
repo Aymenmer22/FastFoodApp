@@ -87,25 +87,16 @@ public class LoginActivity extends AppCompatActivity {
         apiService.getClientByFirebaseUid(uid).enqueue(new Callback<Client>() {
             @Override
             public void onResponse(Call<Client> call, Response<Client> response) {
-                setLoading(false);
                 if (response.isSuccessful() && response.body() != null) {
-                    Client client = response.body();
-                    boolean isAdmin = Constants.ADMIN_EMAIL.equalsIgnoreCase(email);
-
-                    sessionManager.saveUserSession(
-                            client.getIdClient(), uid,
-                            client.getNom(), client.getPrenom(),
-                            client.getEmail(), isAdmin);
-
-                    if (isAdmin) {
-                        startActivity(new Intent(LoginActivity.this, AdminDashboardActivity.class));
-                    } else {
-                        startActivity(new Intent(LoginActivity.this, HomeClientActivity.class));
-                    }
-                    finish();
+                    setLoading(false);
+                    openHome(response.body(), uid, email);
+                } else if (response.code() == 400 || response.code() == 404) {
+                    createMissingProfile(uid, email);
                 } else {
+                    setLoading(false);
                     Toast.makeText(LoginActivity.this,
-                            "Profil introuvable sur le serveur", Toast.LENGTH_LONG).show();
+                            "Erreur serveur (code " + response.code() + ")",
+                            Toast.LENGTH_LONG).show();
                 }
             }
 
@@ -116,6 +107,56 @@ public class LoginActivity extends AppCompatActivity {
                         "Erreur serveur : " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    // Le compte Firebase existe mais pas la ligne MySQL (base recreee, inscription interrompue...)
+    private void createMissingProfile(String uid, String email) {
+        FirebaseUser user = mAuth.getCurrentUser();
+        String displayName = user != null ? user.getDisplayName() : null;
+        String localPart = email.contains("@") ? email.substring(0, email.indexOf('@')) : email;
+
+        Client client = new Client();
+        client.setNom(displayName != null && !displayName.trim().isEmpty() ? displayName.trim() : localPart);
+        client.setPrenom("Client");
+        client.setEmail(email);
+        client.setFirebaseUid(uid);
+
+        apiService.createClient(client).enqueue(new Callback<Client>() {
+            @Override
+            public void onResponse(Call<Client> call, Response<Client> response) {
+                setLoading(false);
+                if (response.isSuccessful() && response.body() != null) {
+                    openHome(response.body(), uid, email);
+                } else {
+                    Toast.makeText(LoginActivity.this,
+                            "Profil introuvable et creation refusee (email deja utilise par un autre compte ?)",
+                            Toast.LENGTH_LONG).show();
+                }
+            }
+
+            @Override
+            public void onFailure(Call<Client> call, Throwable t) {
+                setLoading(false);
+                Toast.makeText(LoginActivity.this,
+                        "Erreur serveur : " + t.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void openHome(Client client, String uid, String email) {
+        boolean isAdmin = Constants.ADMIN_EMAIL.equalsIgnoreCase(email);
+
+        sessionManager.saveUserSession(
+                client.getIdClient(), uid,
+                client.getNom(), client.getPrenom(),
+                client.getEmail(), isAdmin);
+
+        if (isAdmin) {
+            startActivity(new Intent(LoginActivity.this, AdminDashboardActivity.class));
+        } else {
+            startActivity(new Intent(LoginActivity.this, HomeClientActivity.class));
+        }
+        finish();
     }
 
     private void setLoading(boolean loading) {
