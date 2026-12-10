@@ -114,8 +114,18 @@ public class RegisterActivity extends AppCompatActivity {
                     startActivity(new Intent(RegisterActivity.this, HomeClientActivity.class));
                     finishAffinity();
                 } else {
+                    String raison = "code " + response.code();
+                    try {
+                        if (response.errorBody() != null) {
+                            String message = new org.json.JSONObject(response.errorBody().string())
+                                    .optString("message", "");
+                            if (!message.isEmpty()) raison = message;
+                        }
+                    } catch (Exception ignored) {
+                    }
                     Toast.makeText(RegisterActivity.this,
-                            "Erreur lors de la creation du profil", Toast.LENGTH_LONG).show();
+                            "Erreur lors de la creation du profil : " + raison,
+                            Toast.LENGTH_LONG).show();
                 }
             }
 
