@@ -1,0 +1,12 @@
+Comment inserer tes vraies captures d'ecran :
+1. Prends les captures sur le telephone et copie-les dans le dossier "captures"
+   avec EXACTEMENT ces noms (PNG) :
+   01_splash 02_connexion 03_inscription 04_accueil 05_produits 06_detail_produit
+   07_panier 08_validation 09_mes_commandes 10_detail_commande 11_profil
+   12_dashboard_admin 13_gerer_produits 14_ajout_produit 15_gerer_stock
+   16_gerer_commandes 17_detail_commande_admin 18_gerer_ventes 19_gerer_clients
+   (exemple : captures/04_accueil.png)
+2. Ouvre rapport.html dans Chrome.
+3. Ctrl+P > Destination "Enregistrer au format PDF" > Plus de parametres :
+   cocher "Graphiques d'arriere-plan", marges "Par defaut" > Enregistrer.
+Les captures manquantes restent affichees comme cadres "Capture a inserer".

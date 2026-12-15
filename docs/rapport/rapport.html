@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Rapport FastFood App</title><style>
+@page{size:A4;margin:16mm}
+body{font-family:Segoe UI,Arial,sans-serif;color:#2C3E50;font-size:11pt;line-height:1.45}
+h1{color:#E84C3D;font-size:30pt;margin:0} h2{color:#E84C3D;border-bottom:2px solid #E84C3D;padding-bottom:4px;margin-top:26px} h3{margin-bottom:4px}
+.pb{break-before:page} .cover{text-align:center;padding-top:90mm} .cover p{color:#7F8C8D;font-size:14pt}
+table{border-collapse:collapse;width:100%;font-size:10pt} td,th{border:1px solid #ddd;padding:5px 8px;vertical-align:top} th{background:#E84C3D;color:#fff;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px} figure{margin:0;break-inside:avoid}
+.ph{border:1px solid #ccc;border-radius:10px;overflow:hidden;background:#fafafa} .ph img{width:100%;display:block}
+.ph.empty{height:78mm;display:flex;align-items:center;justify-content:center;border:2px dashed #E84C3D;color:#E84C3D;text-align:center} .ph:not(.empty) span{display:none}
+figcaption{font-size:8.5pt;margin-top:4px} .box{background:#FDEDEB;border-left:4px solid #E84C3D;padding:8px 12px}
+code{background:#f2f2f2;padding:1px 4px;border-radius:3px}
+</style></head><body>
+<div class="cover"><h1>FastFood App</h1><p>Application mobile de commande de restauration rapide<br>Android · Spring Boot · MySQL · Firebase</p><p style="margin-top:40mm">Rapport de projet universitaire</p></div>
+
+<h2 class="pb">1. Présentation du projet</h2>
+<p>FastFood App permet à des clients de consulter un catalogue de produits (hamburgers, pizzas, sandwichs, tacos, boissons), de composer un panier et de passer commande en livraison ou en retrait. Un espace administrateur permet de gérer les produits, le stock, les commandes, les ventes et les clients.</p>
+<h3>Fonctionnalités</h3>
+<table><tr><th>Espace client</th><th>Espace administrateur</th></tr>
+<tr><td>Inscription et connexion (Firebase)<br>Catalogue par catégorie, recherche<br>Panier et validation de commande<br>Suivi et annulation des commandes<br>Profil</td>
+<td>Tableau de bord et statistiques<br>CRUD produits avec photo<br>Gestion du stock et alertes<br>Traitement des commandes par statut<br>Suivi des ventes et du chiffre d'affaires<br>Liste des clients</td></tr></table>
+
+<h2>2. Architecture</h2>
+<p>Application Android (Java, XML) → requêtes REST JSON (Retrofit) → API Spring Boot 3 (JPA, validation) → base MySQL. L'authentification est assurée par Firebase Auth ; le profil MySQL est relié au compte par le champ <code>firebase_uid</code>. Les photos peuvent être stockées sur Firebase Storage ou référencées par URL.</p>
+<table><tr><th>Couche</th><th>Technologies</th></tr>
+<tr><td>Application mobile</td><td>Java, XML, Retrofit 2, Gson, Glide, Material Components, Firebase Auth/Storage</td></tr>
+<tr><td>API</td><td>Spring Boot 3.2, Spring Data JPA, Bean Validation, Lombok</td></tr>
+<tr><td>Base de données</td><td>MySQL (6 tables)</td></tr>
+<tr><td>Tests</td><td>JUnit 5, Mockito, MockMvc, H2 : 52 tests automatisés</td></tr></table>
+
+<h2>3. Base de données</h2>
+<table><tr><th>Table</th><th>Rôle</th></tr>
+<tr><td>categorie</td><td>Catégories de produits</td></tr><tr><td>produit</td><td>Catalogue, prix, stock, photo, disponibilité (FK catégorie)</td></tr>
+<tr><td>client</td><td>Clients inscrits, <code>firebase_uid</code> unique</td></tr><tr><td>achat</td><td>Commandes : mode de réception, statut, montant (FK client)</td></tr>
+<tr><td>detail_achat</td><td>Lignes de commande avec prix figé (FK achat, produit)</td></tr><tr><td>vente</td><td>Vente créée à la livraison, statut de paiement (FK achat unique)</td></tr></table>
+<h3>Cycle de vie d'une commande</h3>
+<p class="box"><b>EN_PREPARATION → PRETE → LIVREE</b>, avec annulation (<b>ANNULEE</b>) possible avant la livraison. Le stock est décrémenté à la commande et restitué à l'annulation ; une vente est créée automatiquement à la livraison.</p>
+
+<h2>4. API REST</h2><table><tr><th>Ressource</th><th>Endpoints</th></tr><tr><td><b>Clients</b></td><td>GET /api/clients · GET /api/clients/{id} · GET /api/clients/firebase/{uid} · POST · PUT /{id} · DELETE /{id} · GET /{id}/commandes</td></tr><tr><td><b>Produits</b></td><td>GET /api/produits · /disponibles · /{id} · /categorie/{id} · /recherche · /stock-faible · POST · PUT /{id} · PUT /{id}/stock · DELETE /{id}</td></tr><tr><td><b>Catégories</b></td><td>GET /api/categories · /{id} · /{id}/produits · POST · PUT /{id} · DELETE /{id}</td></tr><tr><td><b>Commandes (achats)</b></td><td>GET /api/achats · /{id} · /{id}/details · /statut/{statut} · /client/{id} · POST · PUT /{id}/statut · PUT /{id}/annuler</td></tr><tr><td><b>Ventes</b></td><td>GET /api/ventes · /{id} · /periode · /statistiques · /chiffre-affaires · PUT /{id}/paiement</td></tr></table>
+<p>Les erreurs métier renvoient un code HTTP 400 avec un message JSON explicite.</p>
+
+<h2>5. Tests</h2>
+<p>52 tests automatisés : services (clients, catégories, produits, commandes, ventes) et contrôleur des commandes (MockMvc, base H2). Le plan de tests complet est dans <code>docs/plan-de-tests.md</code>.</p>
+
+<h1 class="pb" style="font-size:20pt;border:0;margin-top:0;color:#E84C3D">6. Captures d'écran de l'application</h1>
+<h2 class="pb">Espace client</h2><div class="grid"><figure><div class="ph"><img src="captures/01_splash.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/01_splash.png</small></span></div>
+<figcaption><b>Figure 1 — Écran de démarrage</b><br>Logo FastFood affiché 2 s, puis redirection : session ouverte → accueil (client ou admin), sinon → connexion.</figcaption></figure><figure><div class="ph"><img src="captures/02_connexion.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/02_connexion.png</small></span></div>
+<figcaption><b>Figure 2 — Connexion</b><br>Email + mot de passe vérifiés par Firebase Auth, puis le profil est chargé depuis MySQL via l&#x27;API (créé automatiquement s&#x27;il manque).</figcaption></figure><figure><div class="ph"><img src="captures/03_inscription.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/03_inscription.png</small></span></div>
+<figcaption><b>Figure 3 — Inscription</b><br>Création du compte Firebase puis du profil client (nom, prénom, téléphone, adresse) dans MySQL.</figcaption></figure><figure><div class="ph"><img src="captures/04_accueil.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/04_accueil.png</small></span></div>
+<figcaption><b>Figure 4 — Accueil client</b><br>Catégories (Hamburgers, Pizzas, Sandwichs, Tacos, Boissons) et produits mis en avant, barre de recherche.</figcaption></figure><figure><div class="ph"><img src="captures/05_produits.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/05_produits.png</small></span></div>
+<figcaption><b>Figure 5 — Liste des produits</b><br>Produits d&#x27;une catégorie avec photo, prix et disponibilité ; recherche par nom.</figcaption></figure><figure><div class="ph"><img src="captures/06_detail_produit.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/06_detail_produit.png</small></span></div>
+<figcaption><b>Figure 6 — Détail d&#x27;un produit</b><br>Photo, description, prix, stock ; choix de la quantité et ajout au panier.</figcaption></figure><figure><div class="ph"><img src="captures/07_panier.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/07_panier.png</small></span></div>
+<figcaption><b>Figure 7 — Panier</b><br>Lignes de commande, modification des quantités, total calculé en direct.</figcaption></figure><figure><div class="ph"><img src="captures/08_validation.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/08_validation.png</small></span></div>
+<figcaption><b>Figure 8 — Validation de la commande</b><br>Choix livraison ou retrait, adresse, mode de paiement ; envoi de la commande à l&#x27;API (le stock est décrémenté).</figcaption></figure><figure><div class="ph"><img src="captures/09_mes_commandes.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/09_mes_commandes.png</small></span></div>
+<figcaption><b>Figure 9 — Mes commandes</b><br>Historique du client avec statut coloré : en préparation, prête, livrée, annulée.</figcaption></figure><figure><div class="ph"><img src="captures/10_detail_commande.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/10_detail_commande.png</small></span></div>
+<figcaption><b>Figure 10 — Détail d&#x27;une commande</b><br>Produits, quantités, montant, statut ; annulation possible tant que la commande n&#x27;est pas livrée.</figcaption></figure><figure><div class="ph"><img src="captures/11_profil.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/11_profil.png</small></span></div>
+<figcaption><b>Figure 11 — Profil</b><br>Informations du client, modification et déconnexion.</figcaption></figure></div><h2 class="pb">Espace administrateur</h2><div class="grid"><figure><div class="ph"><img src="captures/12_dashboard_admin.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/12_dashboard_admin.png</small></span></div>
+<figcaption><b>Figure 12 — Tableau de bord</b><br>Statistiques : commandes, en préparation, chiffre d&#x27;affaires, clients, produits, stock faible ; accès à chaque module.</figcaption></figure><figure><div class="ph"><img src="captures/13_gerer_produits.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/13_gerer_produits.png</small></span></div>
+<figcaption><b>Figure 13 — Gestion des produits</b><br>Liste complète, ajout, modification, suppression.</figcaption></figure><figure><div class="ph"><img src="captures/14_ajout_produit.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/14_ajout_produit.png</small></span></div>
+<figcaption><b>Figure 14 — Ajout / modification d&#x27;un produit</b><br>Nom, description, prix, stock, catégorie, disponibilité et photo (Firebase Storage).</figcaption></figure><figure><div class="ph"><img src="captures/15_gerer_stock.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/15_gerer_stock.png</small></span></div>
+<figcaption><b>Figure 15 — Gestion du stock</b><br>Quantités en stock et alerte sur les produits à stock faible, mise à jour rapide.</figcaption></figure><figure><div class="ph"><img src="captures/16_gerer_commandes.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/16_gerer_commandes.png</small></span></div>
+<figcaption><b>Figure 16 — Gestion des commandes</b><br>Toutes les commandes, filtrées par statut.</figcaption></figure><figure><div class="ph"><img src="captures/17_detail_commande_admin.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/17_detail_commande_admin.png</small></span></div>
+<figcaption><b>Figure 17 — Détail d&#x27;une commande (admin)</b><br>Contenu de la commande et changement de statut : en préparation → prête → livrée (ou annulée).</figcaption></figure><figure><div class="ph"><img src="captures/18_gerer_ventes.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/18_gerer_ventes.png</small></span></div>
+<figcaption><b>Figure 18 — Gestion des ventes</b><br>Ventes créées automatiquement à la livraison, suivi du paiement et du chiffre d&#x27;affaires.</figcaption></figure><figure><div class="ph"><img src="captures/19_gerer_clients.png" onerror="this.parentNode.classList.add('empty');this.remove()"><span>Capture à insérer<br><small>captures/19_gerer_clients.png</small></span></div>
+<figcaption><b>Figure 19 — Gestion des clients</b><br>Liste des clients inscrits et nombre total.</figcaption></figure></div>
+
+<h2 class="pb">7. Conclusion et perspectives</h2>
+<p>Le projet couvre la conception (UML, Merise), la base de données, l'API, l'application Android, l'intégration et les tests. Pistes d'amélioration : sécuriser l'API (authentification des requêtes, HTTPS), héberger le backend en ligne, notifications de changement de statut, paiement en ligne.</p>
+</body></html>
