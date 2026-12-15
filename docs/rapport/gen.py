@@ -249,7 +249,7 @@ h2{color:#E84C3D;border-bottom:2px solid #E84C3D;padding-bottom:4px;margin:26px 
 h3{margin:18px 0 6px;color:#2C3E50;break-after:avoid} h4{margin:0 0 6px;color:#E84C3D;font-size:12pt}
 .pb{break-before:page}
 .cover{height:255mm;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.cover .sub{color:#7F8C8D;font-size:14pt;margin-top:8px} .cover .band{background:#E84C3D;color:#fff;padding:12px;margin:36mm -15mm 0;font-size:13pt}
+.cover .sub{color:#7F8C8D;font-size:14pt;margin-top:8px} .cover .id{width:95mm;margin:14mm auto 0;text-align:left}.cover .id td{font-size:12pt;padding:6px 12px}.cover .band{background:#E84C3D;color:#fff;padding:12px;margin:30mm -15mm 0;font-size:13pt}
 .part{break-before:page;break-after:page;text-align:center;padding-top:80mm}.part h1{font-size:26pt}.part p{color:#7F8C8D;font-size:13pt}
 table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:8px 0;break-inside:auto} tr{break-inside:avoid}
 td,th{border:1px solid #ddd;padding:5px 8px;vertical-align:top} th{background:#E84C3D;color:#fff;text-align:left}
@@ -265,7 +265,8 @@ svg{margin:8px 0;break-inside:avoid} ul,ol{margin:6px 0 6px 18px;padding-left:6p
 .toc{columns:2;font-size:11pt;line-height:1.9}
 '''
 doc=f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Rapport FastFood App</title><style>{CSS}</style></head><body>
-<div class="cover"><h1>FastFood App</h1><div class="sub">Application mobile de commande de restauration rapide</div><div class="sub">Android · Spring Boot · MySQL · Firebase</div><div class="band">Rapport de projet — fonctionnement general et documentation technique</div></div>
+<div class="cover"><h1>FastFood App</h1><div class="sub">Application mobile de commande de restauration rapide</div><div class="sub">Android · Spring Boot · MySQL · Firebase</div><div class="band">Rapport de projet — fonctionnement general et documentation technique</div>
+<div class="id"><table><tr><td><b>Nom et prenom</b></td><td>MERAOU Aymen</td></tr><tr><td><b>Groupe</b></td><td>WIC</td></tr><tr><td><b>Module</b></td><td>Application mobile</td></tr></table></div></div>
 <h2 style="break-before:page;margin-top:0">Sommaire</h2>{TOC}
 <p><b>Partie I — Fonctionnement general</b> (sections 1 a 4) : ce que fait l\'application, ecran par ecran, avec des captures reelles.<br><b>Partie II — Documentation technique</b> (sections 5 a 13) : architecture, base de donnees, backend, application Android, tests, deploiement.</p>
 <div class="part"><h1>Partie I</h1><p>Fonctionnement general de l\'application</p></div>
