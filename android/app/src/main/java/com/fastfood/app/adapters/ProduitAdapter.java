@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.fastfood.app.R;
+import com.fastfood.app.utils.ImageUtils;
 import com.fastfood.app.models.Produit;
 
 import java.util.List;
@@ -51,9 +52,7 @@ public class ProduitAdapter extends RecyclerView.Adapter<ProduitAdapter.ViewHold
         holder.tvDescription.setText(produit.getDescription());
         holder.tvPrix.setText(String.format("%.0f DA", produit.getPrix()));
 
-        if (produit.getImageUrl() != null && !produit.getImageUrl().isEmpty()) {
-            Glide.with(context).load(produit.getImageUrl()).into(holder.imgProduit);
-        }
+        ImageUtils.loadProduit(context, holder.imgProduit, produit.getNomProduit(), produit.getImageUrl());
 
         holder.itemView.setOnClickListener(v -> listener.onProduitClick(produit));
     }

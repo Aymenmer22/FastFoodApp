@@ -17,6 +17,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.bumptech.glide.Glide;
 import com.fastfood.app.R;
+import com.fastfood.app.utils.ImageUtils;
 import com.fastfood.app.models.Categorie;
 import com.fastfood.app.models.Produit;
 import com.fastfood.app.network.ApiClient;
@@ -143,12 +144,9 @@ public class AddEditProductActivity extends AppCompatActivity {
                     switchDisponible.setChecked(p.getDisponibilite());
                     currentImageUrl = p.getImageUrl();
 
-                    if (currentImageUrl != null && !currentImageUrl.isEmpty()) {
-                        Glide.with(AddEditProductActivity.this)
-                                .load(currentImageUrl)
-                                .into(ivProductImage);
-                        ivProductImage.setPadding(0, 0, 0, 0);
-                    }
+                    ImageUtils.loadProduit(AddEditProductActivity.this, ivProductImage,
+                            p.getNomProduit(), currentImageUrl);
+                    ivProductImage.setPadding(0, 0, 0, 0);
 
                     if (p.getCategorie() != null) {
                         for (int i = 0; i < categories.size(); i++) {

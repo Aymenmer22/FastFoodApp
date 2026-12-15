@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.fastfood.app.R;
+import com.fastfood.app.utils.ImageUtils;
 import com.fastfood.app.models.CartItem;
 
 import java.util.List;
@@ -48,9 +49,7 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.ViewHolder> {
         holder.tvPrix.setText(String.format("%.0f DA", item.getPrix()));
         holder.tvQuantite.setText(String.valueOf(item.getQuantite()));
 
-        if (item.getImageUrl() != null && !item.getImageUrl().isEmpty()) {
-            Glide.with(context).load(item.getImageUrl()).into(holder.imgProduit);
-        }
+        ImageUtils.loadProduit(context, holder.imgProduit, item.getNomProduit(), item.getImageUrl());
 
         holder.btnPlus.setOnClickListener(v -> {
             int pos = holder.getAdapterPosition();

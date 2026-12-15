@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.fastfood.app.R;
+import com.fastfood.app.utils.ImageUtils;
 import com.fastfood.app.models.Produit;
 
 import java.util.ArrayList;
@@ -65,12 +66,8 @@ public class AdminProduitAdapter extends RecyclerView.Adapter<AdminProduitAdapte
         bg.setColor(stock < 5 ? Color.parseColor("#E84C3D") : Color.parseColor("#27AE60"));
         holder.tvStockBadge.setBackground(bg);
 
-        if (produit.getImageUrl() != null && !produit.getImageUrl().isEmpty()) {
-            Glide.with(holder.itemView.getContext())
-                    .load(produit.getImageUrl())
-                    .placeholder(R.drawable.bg_rounded_image)
-                    .into(holder.ivProductImage);
-        }
+        ImageUtils.loadProduit(holder.itemView.getContext(), holder.ivProductImage,
+                produit.getNomProduit(), produit.getImageUrl());
 
         holder.btnEdit.setOnClickListener(v -> {
             if (listener != null) listener.onEdit(produit);

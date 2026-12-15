@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.fastfood.app.R;
+import com.fastfood.app.utils.ImageUtils;
 import com.fastfood.app.models.Categorie;
 
 import java.util.List;
@@ -51,9 +52,7 @@ public class CategorieAdapter extends RecyclerView.Adapter<CategorieAdapter.View
         Categorie categorie = categories.get(position);
         holder.tvNom.setText(categorie.getNomCategorie());
 
-        if (categorie.getImageUrl() != null && !categorie.getImageUrl().isEmpty()) {
-            Glide.with(context).load(categorie.getImageUrl()).into(holder.imgCategorie);
-        }
+        ImageUtils.loadCategorie(context, holder.imgCategorie, categorie.getNomCategorie(), categorie.getImageUrl());
 
         holder.itemView.setAlpha(selectedPosition == position ? 1.0f : 0.7f);
         holder.itemView.setOnClickListener(v -> {

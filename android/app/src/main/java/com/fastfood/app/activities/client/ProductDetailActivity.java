@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
 import com.fastfood.app.R;
+import com.fastfood.app.utils.ImageUtils;
 import com.fastfood.app.models.Produit;
 import com.fastfood.app.network.ApiClient;
 import com.fastfood.app.network.ApiService;
@@ -110,11 +111,6 @@ public class ProductDetailActivity extends AppCompatActivity {
             btnAddToCart.setEnabled(false);
         }
 
-        if (currentProduit.getImageUrl() != null && !currentProduit.getImageUrl().isEmpty()) {
-            Glide.with(this)
-                    .load(currentProduit.getImageUrl())
-                    .placeholder(android.R.drawable.ic_menu_gallery)
-                    .into(imgProduct);
-        }
+        ImageUtils.loadProduit(this, imgProduct, currentProduit.getNomProduit(), currentProduit.getImageUrl());
     }
 }
