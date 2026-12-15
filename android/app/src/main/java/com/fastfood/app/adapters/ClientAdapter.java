@@ -30,7 +30,7 @@ public class ClientAdapter extends RecyclerView.Adapter<ClientAdapter.ViewHolder
     }
 
     public void setClients(List<Client> clients) {
-        this.clients = clients;
+        this.clients = clients != null ? clients : new ArrayList<>();
         notifyDataSetChanged();
     }
 
@@ -46,12 +46,16 @@ public class ClientAdapter extends RecyclerView.Adapter<ClientAdapter.ViewHolder
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Client client = clients.get(position);
 
-        holder.tvClientName.setText(client.getPrenom() + " " + client.getNom());
-        holder.tvClientEmail.setText(client.getEmail());
+        String prenom = client.getPrenom() != null ? client.getPrenom() : "";
+        String nom = client.getNom() != null ? client.getNom() : "";
+        holder.tvClientName.setText((prenom + " " + nom).trim());
+        holder.tvClientEmail.setText(client.getEmail() != null ? client.getEmail() : "");
         holder.tvClientPhone.setText(client.getTelephone() != null ? client.getTelephone() : "—");
 
         if (client.getDateInscription() != null) {
             holder.tvClientDate.setText("Inscrit le " + DateUtils.format(client.getDateInscription(), false));
+        } else {
+            holder.tvClientDate.setText("");
         }
 
         holder.itemView.setOnClickListener(v -> {

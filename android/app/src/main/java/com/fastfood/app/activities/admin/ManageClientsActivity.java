@@ -67,17 +67,22 @@ public class ManageClientsActivity extends AppCompatActivity {
         apiService.getAllClients().enqueue(new Callback<List<Client>>() {
             @Override
             public void onResponse(Call<List<Client>> call, Response<List<Client>> response) {
+                if (isFinishing()) return;
                 progressBar.setVisibility(View.GONE);
                 if (response.isSuccessful() && response.body() != null) {
                     List<Client> clients = response.body();
                     adapter.setClients(clients);
                     tvTotalClients.setText(String.valueOf(clients.size()));
                     tvEmpty.setVisibility(clients.isEmpty() ? View.VISIBLE : View.GONE);
+                } else {
+                    Toast.makeText(ManageClientsActivity.this,
+                            "Erreur serveur (code " + response.code() + ")", Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
             public void onFailure(Call<List<Client>> call, Throwable t) {
+                if (isFinishing()) return;
                 progressBar.setVisibility(View.GONE);
                 Toast.makeText(ManageClientsActivity.this,
                         "Erreur: " + t.getMessage(), Toast.LENGTH_SHORT).show();
